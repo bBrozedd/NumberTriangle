@@ -64,6 +64,18 @@ public class NumberTriangle {
      */
     public void maxSumPath() {
         // for fun [not for credit]:
+        if (isLeaf()){return;}
+        else if ( left == null && right != null) {
+            this.right.maxSumPath();
+            this.root = this.root+ this.right.getRoot();
+        } else if ( left != null && right == null) {
+            this.left.maxSumPath();
+            this.root = this.root + this.left.getRoot();
+        } else {
+            this.right.maxSumPath();
+            this.left.maxSumPath();
+            this.root = this.root+ Math.max(this.left.getRoot(), this.right.getRoot());
+        }
     }
 
 
