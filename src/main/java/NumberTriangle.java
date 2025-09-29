@@ -1,4 +1,7 @@
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -123,6 +126,8 @@ public class NumberTriangle {
 
 
         // TODO define any variables that you want to use to store things
+        int lineNumber = 0;
+        ArrayList<NumberTriangle[]> tree =  new ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -132,11 +137,32 @@ public class NumberTriangle {
         while (line != null) {
 
             // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
+            // System.out.println(line);
 
             // TODO process the line
+            if (lineNumber == 0) {
+                top = new NumberTriangle(Integer.parseInt(line));
+                NumberTriangle[] topList = new NumberTriangle[1];
+                topList[0] = top;
+                tree.add(topList);
+            }
+            else {
+                String[] strList = line.split(" ");
+                NumberTriangle[] triList = new NumberTriangle[strList.length];
+                for (int i = 0; i < strList.length; i++) {
+                    int num = Integer.parseInt(strList[i]);
+                    triList[i] = new NumberTriangle(num);
+                }
+                tree.add(triList);
+
+                for (int i = 0; i < tree.get(lineNumber - 1).length;i++) {
+                    tree.get(lineNumber - 1)[i].setLeft(triList[i]);
+                    tree.get(lineNumber - 1)[i].setRight(triList[i + 1]);
+                }
+            }
 
             //read the next line
+            lineNumber++;
             line = br.readLine();
         }
         br.close();
