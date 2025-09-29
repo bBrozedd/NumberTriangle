@@ -69,15 +69,19 @@ public class NumberTriangle {
         // for fun [not for credit]:
         if (isLeaf()){return;}
         else if ( left == null && right != null) {
-            this.right.maxSumPath();
-            this.root = this.root+ this.right.getRoot();
+            right.maxSumPath();
+            root = this.getRoot() + this.right.getRoot();
+            this.right = null;
         } else if ( left != null && right == null) {
-            this.left.maxSumPath();
-            this.root = this.root + this.left.getRoot();
+            left.maxSumPath();
+            root = this.getRoot() + this.left.getRoot();
+            this.left = null;
         } else {
-            this.right.maxSumPath();
-            this.left.maxSumPath();
-            this.root = this.root+ Math.max(this.left.getRoot(), this.right.getRoot());
+            right.maxSumPath();
+            left.maxSumPath();
+            root = this.getRoot() + Math.max(this.left.getRoot(), this.right.getRoot());
+            this.left = null;
+            this.right = null;
         }
     }
 
@@ -125,7 +129,6 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
         int lineNumber = 0;
         ArrayList<NumberTriangle[]> tree =  new ArrayList<>();
 
@@ -136,10 +139,6 @@ public class NumberTriangle {
         String line = br.readLine();
         while (line != null) {
 
-            // remove when done; this line is included so running starter code prints the contents of the file
-            // System.out.println(line);
-
-            // TODO process the line
             if (lineNumber == 0) {
                 top = new NumberTriangle(Integer.parseInt(line));
                 NumberTriangle[] topList = new NumberTriangle[1];
